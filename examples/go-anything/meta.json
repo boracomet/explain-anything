@@ -1,0 +1,11 @@
+{
+ "slug": "go-anything",
+ "name": "Go Anything",
+ "url": "https://go-anything.com/",
+ "live": "https://go-anything.com/",
+ "before_url": "https://web.archive.org/web/20261204084948/https://go-anything.com/",
+ "before_label": "Before (archive) ↗",
+ "tagline": "Rewrite your app in Go, piece by piece. The live site, and where this style started: 16 languages, custom scenes.",
+ "accent": "#2563ff",
+ "scenes": ["hero", "record", "diff", "gate", "lift", "agents", "steps"]
+}

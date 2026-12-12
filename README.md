@@ -14,10 +14,11 @@ Every example opens as it was, then moves into its redesign. The skill made this
 
 ## Examples
 
-Five real sites, redesigned as **unofficial concepts**. Every redesign keeps the site's own copy and numbers; only the layout and the story change. Each one also passes the checks at 375, 768 and 1440 px.
+Six real sites. **Go Anything** is where this style started: it is live at go-anything.com. The other five are **unofficial concept redesigns**. Every redesign keeps the site's own copy and numbers; only the layout and the story change. Each one also passes the checks at 375, 768 and 1440 px.
 
 | | Before → after | |
 |---|---|---|
+| **Go Anything** | ![Go Anything before and after](examples/go-anything/shots/before-after-desktop.png) | [live](https://go-anything.com/) · [before (archive)](https://web.archive.org/web/20261204084948/https://go-anything.com/) |
 | **Dokploy** | ![Dokploy before and after](examples/dokploy/shots/before-after-desktop.png) | [live](https://boracomet.github.io/explain-anything/examples/dokploy/) · [original](https://dokploy.com/) |
 | **PocketBase** | ![PocketBase before and after](examples/pocketbase/shots/before-after-desktop.png) | [live](https://boracomet.github.io/explain-anything/examples/pocketbase/) · [original](https://pocketbase.io/) |
 | **Caddy** | ![Caddy before and after](examples/caddy/shots/before-after-desktop.png) | [live](https://boracomet.github.io/explain-anything/examples/caddy/) · [original](https://caddyserver.com/) |

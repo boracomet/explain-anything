@@ -49,10 +49,18 @@
    "type": "compare",
    "label": "Before → after",
    "eyebrow": "Before → after",
-   "per": 4.3,
+   "per": 3.9,
    "after_label": "explain-anything",
-   "grid": "Five sites. <span style=\"color:var(--accent)\">One calm story.</span>",
+   "grid": "Six sites. <span style=\"color:var(--accent)\">One calm story.</span>",
    "items": [
+    {
+     "name": "Go Anything",
+     "host": "go-anything.com",
+     "note": "Rewrite your app in Go, piece by piece.",
+     "before": "../examples/go-anything/shots/before-desktop.png",
+     "after": "../examples/go-anything/shots/after-full.jpg",
+     "tile": "../examples/go-anything/shots/after-desktop.png"
+    },
     {
      "name": "Dokploy",
      "host": "dokploy.com",

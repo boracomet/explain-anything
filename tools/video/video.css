@@ -115,4 +115,4 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fdfdfc
 .cp-tile{position:absolute;width:520px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -25px rgba(22,22,21,.35);opacity:0}
 .cp-tile img{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;object-position:top}
 .cp-tile span{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(22,22,21,.82);color:#fff;font-size:15px;letter-spacing:.06em}
-.cp-list div{font-size:14px}
+.cp-list div{font-size:12px}

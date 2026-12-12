@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, 'starter'))
 import build as st  # noqa: E402
 E = html.escape
 
-ORDER = ['dokploy', 'pocketbase', 'caddy', 'ollama', 'hono']
+ORDER = ['go-anything', 'dokploy', 'pocketbase', 'caddy', 'ollama', 'hono']
 
 
 def examples():
@@ -21,7 +21,8 @@ def examples():
         d = os.path.join(ROOT, 'examples', slug)
         if not os.path.exists(os.path.join(d, 'meta.json')):
             continue
-        subprocess.run([sys.executable, os.path.join(d, '_kaynak', 'build.py')], check=True, stdout=subprocess.DEVNULL)
+        if os.path.exists(os.path.join(d, '_kaynak', 'build.py')):   # examples with a "live" url in meta.json are hosted elsewhere
+            subprocess.run([sys.executable, os.path.join(d, '_kaynak', 'build.py')], check=True, stdout=subprocess.DEVNULL)
         out.append(json.load(open(os.path.join(d, 'meta.json'))))
     return out
 
@@ -66,7 +67,7 @@ GALLERY_CSS = '''
 .gx-phones img { width: 100%; display: block; border: var(--hairline) solid var(--line); border-radius: 14px; background: #fff; }
 .gx-scenes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-5); align-items: center; font-size: var(--text-sm); color: var(--ink-muted); }
 .gx-scenes code { font-size: 12px; }
-.gx-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--hairline); background: var(--line); border-top: var(--hairline) solid var(--line); }
+.gx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hairline); background: var(--line); border-top: var(--hairline) solid var(--line); }
 .gx-card { background: var(--ground); padding: var(--space-5); display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; border: 0; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
 .gx-card:hover { background: var(--surface-sunken); }
 .gx-card img { width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; border: var(--hairline) solid var(--line); border-radius: 8px; }
@@ -90,7 +91,7 @@ def page(exs):
     tabs = ''.join(f'<button class="gx-tab" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}" style="--c:{E(x["accent"])}"><i></i>{E(x["name"])}</button>' for i, x in enumerate(exs))
     cards = ''.join(f'<button class="gx-card" type="button" data-i="{i}"><img src="examples/{x["slug"]}/shots/after-desktop.png" alt="{E(x["name"])} redesign" loading="lazy" width="1440" height="900">'
                     f'<b>{E(x["name"])}</b><span>{E(x["url"].split("//")[1].strip("/"))} → explain-anything</span></button>' for i, x in enumerate(exs))
-    data = json.dumps([{k: x[k] for k in ('slug', 'name', 'url', 'tagline', 'scenes')} for x in exs])
+    data = json.dumps([{k: x.get(k) for k in ('slug', 'name', 'url', 'tagline', 'scenes', 'live', 'before_url', 'before_label', 'source')} for x in exs])
     steps = [('Read', 'Opens the real site and keeps only its own copy, numbers, commands and links.'),
              ('Plan', 'Each section gets one isometric scene that shows what its sentence says.'),
              ('Build', 'One content.py becomes the page, styles, script and fonts. No dependencies.'),
@@ -203,9 +204,10 @@ GALLERY_JS = r'''(function () {
     $('gx-before').src = base + 'shots/before-desktop.png'; $('gx-before').alt = x.name + ' before: ' + x.url;
     $('gx-pb').src = base + 'shots/before-phone.png'; $('gx-pa').src = base + 'shots/after-phone.png'; $('gx-pm').src = base + 'shots/after-phone-menu.png';
     $('gx-pb').alt = x.name + ' before, phone'; $('gx-pa').alt = x.name + ' after, phone'; $('gx-pm').alt = x.name + ' after, phone menu open';
-    $('gx-live').href = base; $('gx-orig').href = x.url;
+    $('gx-live').href = x.live || base; $('gx-orig').href = x.before_url || x.url;
+    $('gx-orig').textContent = x.before_label || 'Original site ↗';
     $('gx-scenes').innerHTML = 'Scenes: ' + x.scenes.map(function (s) { return '<code>' + s + '</code>'; }).join(' ') +
-      ' · <a class="bs-link" href="https://github.com/boracomet/explain-anything/blob/main/examples/' + x.slug + '/_kaynak/content.py">content.py</a>';
+      (x.source ? ' · <a class="bs-link" href="' + x.source + '">source</a>' : x.live ? '' : ' · <a class="bs-link" href="https://github.com/boracomet/explain-anything/blob/main/examples/' + x.slug + '/_kaynak/content.py">content.py</a>');
     if (!quiet) try { history.replaceState(null, '', '#' + x.slug); } catch (e) {}
   }
   function setMode(m) {
