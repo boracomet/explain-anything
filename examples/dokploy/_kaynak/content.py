@@ -1,4 +1,4 @@
-# Dokploy — unofficial concept redesign made with comfy-cubes. All copy and numbers are from dokploy.com (December 2026).
+# Dokploy — unofficial concept redesign made with explain-anything. All copy and numbers are from dokploy.com (December 2026).
 REG = 'https://app.dokploy.com/register'
 DOCS = 'https://docs.dokploy.com/docs/core'
 
@@ -68,6 +68,6 @@ CONTENT = {
                ('Compare', [('vs. Coolify', 'https://dokploy.com/dokploy-vs-coolify'), ('vs. CapRover', 'https://dokploy.com/dokploy-vs-caprover'), ('vs. Vercel', 'https://dokploy.com/dokploy-vs-vercel')]),
                ('Resources', [('Docs', DOCS), ('Blog', 'https://dokploy.com/blog'), ('GitHub', 'https://github.com/dokploy/dokploy')])],
     'footer_note': 'Deploy your applications with ease.',
-    'legal': 'Unofficial concept redesign made with comfy-cubes · copy from dokploy.com',
+    'legal': 'Unofficial concept redesign made with explain-anything · copy from dokploy.com',
     'wordmark': True,
 }

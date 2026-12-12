@@ -1,9 +1,9 @@
 ---
-name: comfy-cubes
+name: explain-anything
 description: Build or redesign a landing page in a calm Swiss hairline layout that explains the product with colourful, animated isometric SVG scenes (plates, boxes, packets, pills, check marks), plus an optional 60-second intro video made from the same art. Use when the user asks to redesign a website "in this style", turn a product or URL into an animated isometric landing page, add isometric animations that tell what a product does, make before/after redesign examples, or make a short promo/intro video from such a page.
 ---
 
-# comfy-cubes
+# explain-anything
 
 A landing page where every section tells one step of the story with a small animated isometric scene on a coloured block, set in a quiet Swiss layout: off-white ground, 1px hairlines, mono eyebrows, a two-tone lead, big type, a huge wordmark in the footer.
 
@@ -16,8 +16,10 @@ Everything you need is in this folder:
 | `starter/base.css`, `starter/page.css` | Design tokens, components, layout, scene animations, full-screen mobile menu, dark theme, reduced motion. |
 | `starter/site.js` | Theme toggle, full-screen mobile menu, copy buttons, GitHub stars, reveal on scroll, nav highlighting. |
 | `tools/check.js` | Playwright check: no sideways scroll, no JS errors, burger menu works, screenshots at 375/768/1440. |
-| `tools/video/` | Recipe for a 60 s 1920×1080 intro video with music and sound effects (worked example from Go Anything). |
-| `examples/dokploy/` | Full example: `_kaynak/content.py` is the only hand-written file; `shots/` has the before/after images. |
+| `tools/shots.js` | Before/after screenshots and the side-by-side comparison images for a redesign. |
+| `tools/video/` | `make_video.py`: storyboard.json → 1920×1080 intro video with music and sound effects, built from the same scenes. |
+| `tools/site/` | `gallery.py` builds the GitHub Pages showcase (pick an example, drag to compare); `og.py` + `og.js` render the OG image. |
+| `examples/<slug>/` | Five full redesigns (Dokploy, PocketBase, Caddy, Ollama, Hono): `_kaynak/content.py` is the hand-written file; `shots/` has before/after; `meta.json` feeds the gallery. |
 
 ## Workflow
 
@@ -50,7 +52,7 @@ If none fits, write a new scene with `Iso`. Copy the closest function, then chan
 ### 3. Build
 
 ```bash
-mkdir -p <site>/_kaynak && cp -R ~/.claude/skills/comfy-cubes/starter/. <site>/_kaynak/
+mkdir -p <site>/_kaynak && cp -R ~/.claude/skills/explain-anything/starter/. <site>/_kaynak/
 # write <site>/_kaynak/content.py with CONTENT = {...}  (same keys as CONTENT in build.py; see examples/dokploy)
 python3 <site>/_kaynak/build.py
 ```
@@ -62,7 +64,7 @@ python3 <site>/_kaynak/build.py
 ### 4. Check, then look
 
 ```bash
-cd <dir with playwright-core installed> && node ~/.claude/skills/comfy-cubes/tools/check.js http://localhost:<port>/ <outdir>
+cd <dir with playwright-core installed> && node ~/.claude/skills/explain-anything/tools/check.js http://localhost:<port>/ <outdir>
 ```
 
 It must print `ok` and `errors none` for phone, tablet and desktop. Then open the screenshots and look at them yourself. When something overflows:
@@ -74,7 +76,11 @@ For long pages, take viewport-sized chunks. Chrome repeats tiles in `fullPage` s
 
 ### 5. Before/after (for redesigns)
 
-Put the before and after screenshots side by side, with mono uppercase captions "Before · site.com" and "After · comfy-cubes". The page must load each image from a real `file://` HTML page, not `setContent`: `file://` images do not load in `about:blank`. Make a desktop pair and a phone triple (before / after / after with the menu open). `examples/dokploy/shots` shows the format.
+```bash
+node ~/.claude/skills/explain-anything/tools/shots.js https://original.site/ http://localhost:<port>/ <site>/shots
+```
+
+It writes the before and after screenshots (desktop, phone, phone with the menu open), a full-page after shot, and two comparison images. Open them and look. If a cookie banner covers the before, say so instead of clicking "accept". To add the redesign to this repo's gallery, put it in `examples/<slug>/` with a `meta.json` (`slug`, `name`, `url`, `tagline`, `accent`, `scenes`), then run `python3 tools/site/gallery.py`.
 
 ## Writing a scene
 
@@ -122,23 +128,29 @@ Rules that keep scenes calm and readable:
 - The footer has columns, a legal row, then a huge wordmark: brand part in the accent colour, the rest in ink.
 - No sideways scroll at 375px. `html, body { overflow-x: clip }` is already in place, but fix the cause rather than relying on it.
 
-## Intro video (optional)
+## Intro video
 
-`tools/video/` is a worked example (Go Anything). To adapt it:
-1. `build_video.py` writes a 1920×1080 `video.html` with scene layers built from the same `iso.py` scenes.
-2. `video.js` exposes a deterministic `seek(t)`:
-   - it pauses every CSS animation and sets each one's `currentTime` from a scene-local clock;
-   - it drives your own transitions: clip-path wipes, a logo that moves into the header, word-by-word rises, counters, typing.
-3. `render.js` screenshots 1800 frames at 30 fps.
-4. `audio.py` synthesises the music and sound effects with no dependencies:
-   - music: pad, kick, hats, bass and arp at 120 bpm;
-   - effects: whooshes at cuts, pops, ticks and bells, placed at the same timestamps as `video.js`.
-5. Encode:
-   ```bash
-   ffmpeg -framerate 30 -i frames/%04d.jpg -i audio.wav -filter_complex "[1:a]aecho=0.8:0.6:70|140:0.18|0.10,pan=stereo|c0=c0|c1=c0[a]" -map 0:v -map "[a]" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest out.mp4
-   ```
+Write a `storyboard.json` (see `tools/video/storyboard.example.json`, which is the skill's own intro video), then:
 
-Tips for the video:
-- Keep elements `visibility: hidden`, not `display: none`, so their animations exist.
-- Hold one-shot reveals once shown.
-- Check a contact sheet (`ffmpeg -vf fps=1/3,scale=480:-1,tile=4x5`) before you hand the video over.
+```bash
+python3 ~/.claude/skills/explain-anything/tools/video/make_video.py storyboard.json out/                # video.html, audio.wav, timeline.json
+node ~/.claude/skills/explain-anything/tools/video/render.js out/                                       # frames/ (playwright-core + Chrome)
+python3 ~/.claude/skills/explain-anything/tools/video/make_video.py storyboard.json out/ --encode intro.mp4
+```
+
+- **Storyboard:** `brand` (accent part, rest), `color`, optional `logo` and `runner` (an 8-frame 12×14 pixel sprite that hops over the wordmark; without it a small cube hops), optional `badge`, and `scenes` in order.
+- **Scene types:**
+  - `intro`: typed eyebrow, then the logo drops in and its letters pop. Later the logo moves into the header.
+  - `hero`: words rise; the art panel wipes in.
+  - `chips`: cards pop in with counting numbers, then fly into a cube.
+  - `steps`: one coloured panel per item slides up; there is a progress bar.
+  - `compare`: before → after for redesigns. Each item (`name`, `host`, `note`, `before`, `after`, optional `tile`) opens as the old page in a browser frame. A sweep with flying cubes turns it into the new page, which then scrolls (use `after-full.jpg` from `shots.js`). An optional `grid` title ends with every redesign as a tile.
+  - `stats`: up to three cards whose numbers count up, or down with `from`.
+  - `terminal`: `$` lines are typed; `✓` lines chime; `#` lines are comments.
+  - `quote`: word by word.
+  - `outro`: wordmark with a hopping runner.
+- **Art:** each art field is a starter scene, `["hub", {...}]`. Transitions alternate between left, up, right and circle wipes.
+- **Timing:** about 60 s with the default lengths. Set `dur` on a scene, or `per` on `steps`, to change it.
+- **Sound:** `sfx.py` synthesises the music (pad, kick, hats, bass, and an arp in steps/stats) and the effects (a whoosh at each cut, pops for words and cards, ticks for typing and counters, bells for results), at the same offsets the engine animates.
+- **Before you hand it over:** look at a contact sheet: `ffmpeg -i intro.mp4 -vf fps=1/3,scale=480:-1,tile=4x5 -frames:v 1 sheet.jpg`. Text clipped on box faces means a label is too long.
+- `tools/video/example-go-anything/` is the earlier hand-written version, kept as a reference for custom shots that go beyond the scene types.

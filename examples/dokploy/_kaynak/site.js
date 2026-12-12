@@ -1,4 +1,4 @@
-/* comfy-cubes landing: theme, language menu, full-screen mobile menu, copy button, GitHub stars,
+/* explain-anything landing: theme, language menu, full-screen mobile menu, copy button, GitHub stars,
    reveal on scroll, section tracking, and the pixel gopher running over the footer wordmark */
 (function () {
   var root = document.documentElement;

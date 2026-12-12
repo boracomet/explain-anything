@@ -3,3 +3,5 @@ TimelessSans-*.woff2
 __pycache__/
 node_modules/
 frames/
+_site/
+media/_og/

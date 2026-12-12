@@ -1,4 +1,4 @@
-"""comfy-cubes starter: one-page Swiss hairline landing with animated isometric SVG scenes.
+"""explain-anything starter: one-page Swiss hairline landing with animated isometric SVG scenes.
 
 Copy this folder to <site>/_kaynak/, write content.py (CONTENT = {...}, same keys as below; real copy only), then:
     python3 _kaynak/build.py
@@ -230,6 +230,7 @@ def page(C):
 <title>{C["title"]}</title>
 <meta name="description" content="{C["desc"]}">
 <meta name="theme-color" content="{C["brand_color"][0]}">
+<link rel="icon" href="{C.get('favicon') or 'data:,'}">
 <link rel="stylesheet" href="css/site.css">
 <script>try{{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>

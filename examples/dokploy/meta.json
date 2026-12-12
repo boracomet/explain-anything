@@ -1,0 +1,1 @@
+{"slug": "dokploy", "name": "Dokploy", "url": "https://dokploy.com/", "tagline": "Simplify application and database deployments.", "accent": "#5b5ef0", "scenes": ["pipeline", "hub", "stack", "steps", "merge", "race"]}

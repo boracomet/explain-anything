@@ -1,7 +1,10 @@
-// Render video.html to JPEG frames: node render.js <dir with video.html> [fps=30] [seconds=60]
+// Render video.html to JPEG frames: node render.js <dir with video.html> [fps=30] [seconds=timeline.json dur]
 const { chromium } = require('playwright-core');
 const path = require('path'), fs = require('fs');
-const dir = path.resolve(process.argv[2] || '.'), FPS = +(process.argv[3] || 30), SEC = +(process.argv[4] || 60);
+const dir = path.resolve(process.argv[2] || '.'), FPS = +(process.argv[3] || 30);
+let SEC = +(process.argv[4] || 0);
+try { if (!SEC) SEC = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'))).dur; } catch (e) {}
+if (!SEC) SEC = 60;
 (async () => {
   const b = await chromium.launch({ channel: 'chrome' });
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

@@ -1,0 +1,206 @@
+{
+ "brand": [
+  "explain",
+  "-anything"
+ ],
+ "color": "#4f52e0",
+ "badge": "boracomet/explain-anything",
+ "scenes": [
+  {
+   "type": "intro",
+   "eyebrow": "Introduction",
+   "dur": 5.6,
+   "sub": "<b>A Claude Code skill</b> that explains any site with calm, moving cubes."
+  },
+  {
+   "type": "hero",
+   "label": "Introduction",
+   "eyebrow": "Claude Code skill",
+   "dur": 6.0,
+   "h1a": "Give it any site.",
+   "h1b": "Get the story back.",
+   "lead": "<b>Same copy, new layout:</b> a Swiss hairline page where every section is explained by an isometric scene.",
+   "art": [
+    "pipeline",
+    {
+     "pal": "indigo",
+     "inputs": [
+      "url",
+      "txt",
+      "img",
+      "css"
+     ],
+     "machine": "skill",
+     "stages": [
+      "read",
+      "draw",
+      "check"
+     ],
+     "out": "site",
+     "pills": [
+      "real copy only",
+      "6 scenes",
+      "before → after"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "label": "Before → after",
+   "eyebrow": "Before → after",
+   "per": 4.3,
+   "after_label": "explain-anything",
+   "grid": "Five sites. <span style=\"color:var(--accent)\">One calm story.</span>",
+   "items": [
+    {
+     "name": "Dokploy",
+     "host": "dokploy.com",
+     "note": "Simplify application and database deployments.",
+     "before": "../examples/dokploy/shots/before-desktop.png",
+     "after": "../examples/dokploy/shots/after-full.jpg",
+     "tile": "../examples/dokploy/shots/after-desktop.png"
+    },
+    {
+     "name": "PocketBase",
+     "host": "pocketbase.io",
+     "note": "Open Source backend in 1 file",
+     "before": "../examples/pocketbase/shots/before-desktop.png",
+     "after": "../examples/pocketbase/shots/after-full.jpg",
+     "tile": "../examples/pocketbase/shots/after-desktop.png"
+    },
+    {
+     "name": "Caddy",
+     "host": "caddyserver.com",
+     "note": "The ultimate server makes your sites more secure, more reliable, and more scalable than any other solution.",
+     "before": "../examples/caddy/shots/before-desktop.png",
+     "after": "../examples/caddy/shots/after-full.jpg",
+     "tile": "../examples/caddy/shots/after-desktop.png"
+    },
+    {
+     "name": "Ollama",
+     "host": "ollama.com",
+     "note": "Ollama is the most popular way to build with open models.",
+     "before": "../examples/ollama/shots/before-desktop.png",
+     "after": "../examples/ollama/shots/after-full.jpg",
+     "tile": "../examples/ollama/shots/after-desktop.png"
+    },
+    {
+     "name": "Hono",
+     "host": "hono.dev",
+     "note": "Fast, lightweight, built on Web Standards. Support for any JavaScript runtime.",
+     "before": "../examples/hono/shots/before-desktop.png",
+     "after": "../examples/hono/shots/after-full.jpg",
+     "tile": "../examples/hono/shots/after-desktop.png"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "label": "How it works",
+   "per": 2.6,
+   "items": [
+    {
+     "title": "Read",
+     "body": "Keeps only the site's own copy, numbers and links.",
+     "cmd": "document.body.innerText",
+     "art": [
+      "stack",
+      {
+       "pal": "blue",
+       "src": "site",
+       "dest": "copy",
+       "pill": "real copy only"
+      }
+     ]
+    },
+    {
+     "title": "Plan",
+     "body": "One scene for every sentence.",
+     "cmd": "content.py",
+     "art": [
+      "steps",
+      {
+       "pal": "sun",
+       "labels": [
+        "hero",
+        "rows",
+        "tiles",
+        "cta"
+       ],
+       "pill": "one scene each"
+      }
+     ]
+    },
+    {
+     "title": "Build",
+     "body": "One content file becomes the whole page.",
+     "cmd": "python3 _kaynak/build.py",
+     "art": [
+      "merge",
+      {
+       "pal": "night",
+       "label": "site",
+       "pills": [
+        "one content.py",
+        "no deps"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Ship",
+     "body": "Checked at 375, 768, 1440 px. Shots, video, gallery.",
+     "cmd": "node tools/check.js",
+     "art": [
+      "hub",
+      {
+       "pal": "lilac",
+       "center": "$ ship",
+       "names": [
+        "pages",
+        "video",
+        "og",
+        "before",
+        "after"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "terminal",
+   "label": "Install",
+   "eyebrow": "Install",
+   "title": "One clone. Then just ask.",
+   "dur": 6.0,
+   "lines": [
+    "$ git clone https://github.com/boracomet/explain-anything ~/.claude/skills/explain-anything",
+    "# then, in Claude Code:",
+    "$ \"explain example.com with explain-anything\"",
+    "✓ index.html · css · js · fonts",
+    "✓ before/after shots · intro video"
+   ],
+   "art": [
+    "hub",
+    {
+     "pal": "clay",
+     "center": "$ claude",
+     "names": [
+      "read",
+      "plan",
+      "build",
+      "check",
+      "ship"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "url": "github.com/boracomet/explain-anything",
+   "note": "A Claude Code skill · MIT · boracomet.github.io/explain-anything"
+  }
+ ]
+}
