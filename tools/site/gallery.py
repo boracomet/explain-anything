@@ -231,6 +231,15 @@ GALLERY_JS = r'''(function () {
 '''
 
 
+def drop_missing_fonts(css, fonts_dir):
+    """Remove @font-face rules whose font file is not present (Timeless Sans is not bundled), so pages make no 404 requests."""
+    import re
+    def keep(m):
+        f = re.search(r"url\(['\"]?(?:\.\./)?fonts/([^'\")]+)", m.group(0))
+        return m.group(0) if not f or os.path.exists(os.path.join(fonts_dir, f.group(1))) else ''
+    return re.sub(r'@font-face\s*\{[^}]*\}', keep, css)
+
+
 def main():
     exs = examples()
     if os.path.exists(OUT):
@@ -246,6 +255,11 @@ def main():
     for x in exs:
         copy_example(x['slug'])
     open(os.path.join(OUT, 'index.html'), 'w').write(page(exs))
+    for root, _, files in os.walk(OUT):
+        for f in files:
+            if f.endswith('.css'):
+                fp = os.path.join(root, f); fd = os.path.join(os.path.dirname(root), 'fonts')
+                open(fp, 'w').write(drop_missing_fonts(open(fp).read(), fd))
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('gallery:', OUT, '·', len(exs), 'examples')
 

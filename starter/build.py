@@ -4,7 +4,7 @@ Copy this folder to <site>/_kaynak/, write content.py (CONTENT = {...}, same key
     python3 _kaynak/build.py
 It writes <site>/index.html, css/site.css (base.css + page.css + brand), js/site.js and fonts/.
 """
-import os, shutil, sys
+import re, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from iso import Iso, svg, OK, GO, f   # noqa: E402
@@ -304,6 +304,9 @@ def main():
     for d in ('css', 'js', 'fonts'):
         os.makedirs(os.path.join(SITE, d), exist_ok=True)
     css = open(os.path.join(HERE, 'base.css')).read() + '\n' + open(os.path.join(HERE, 'page.css')).read() + brand
+    # Timeless Sans is not bundled: drop @font-face rules for missing files so the page makes no 404 requests
+    css = re.sub(r'@font-face\s*\{[^}]*\}', lambda m: m.group(0) if not (f := re.search(r"fonts/([^'\")]+)", m.group(0)))
+                 or os.path.exists(os.path.join(HERE, 'fonts', f.group(1))) else '', css)
     open(os.path.join(SITE, 'css/site.css'), 'w').write(css)
     shutil.copy(os.path.join(HERE, 'site.js'), os.path.join(SITE, 'js/site.js'))
     for fn in os.listdir(os.path.join(HERE, 'fonts')):
