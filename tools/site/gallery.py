@@ -69,7 +69,7 @@ GALLERY_CSS = '''
 .gx-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--hairline); background: var(--line); border-top: var(--hairline) solid var(--line); }
 .gx-card { background: var(--ground); padding: var(--space-5); display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; border: 0; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
 .gx-card:hover { background: var(--surface-sunken); }
-.gx-card img { width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; border: var(--hairline) solid var(--line); border-radius: 8px; }
+.gx-card img { width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; border: var(--hairline) solid var(--line); border-radius: 8px; }
 .gx-card b { font-weight: 500; }
 .gx-card span { font-size: var(--text-xs); color: var(--ink-muted); font-family: var(--font-mono); }
 .gx-video { padding: var(--space-10) var(--space-12) var(--space-12); }
@@ -259,7 +259,8 @@ def main():
         for f in files:
             if f.endswith('.css'):
                 fp = os.path.join(root, f); fd = os.path.join(os.path.dirname(root), 'fonts')
-                open(fp, 'w').write(drop_missing_fonts(open(fp).read(), fd))
+                css = open(fp).read()
+                open(fp, 'w').write(drop_missing_fonts(css, fd))
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('gallery:', OUT, '·', len(exs), 'examples')
 
